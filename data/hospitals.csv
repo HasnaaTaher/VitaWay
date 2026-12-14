@@ -1,0 +1,15 @@
+hospital_id,name,latitude,longitude,specialties,is_available,node_id
+H1,Central General Hospital,30.005749,30.983923,internal_medicine|general_surgery|orthopedics|ent,true,N5
+H2,Old Market Heart Hospital,29.988771,31.019086,cardiology|internal_medicine,true,N4
+H3,University Teaching Hospital,30.023805,30.989108,neurology|internal_medicine|general_surgery|orthopedics|pediatrics,true,N6
+H4,Medical District Specialist Hospital,30.025422,31.006846,cardiology|neurology|urology,false,N7
+H5,Garden City Heart Center,30.027488,30.964317,cardiology|internal_medicine,true,N19
+H6,City Oncology Institute,30.043568,30.977699,oncology,true,N21
+H7,Northern Children's Hospital,30.041502,31.003527,pediatrics|ent,true,N8
+H8,Women and Children Hospital,30.041142,31.004771,gynecology|pediatrics,true,N8
+H9,Riverside Hospital,30.025512,31.054458,cardiology|orthopedics|general_surgery,true,N12
+H10,Vision Eye Hospital,30.001438,30.960168,ophthalmology,true,N17
+H11,West Community Hospital,29.985896,30.945542,internal_medicine|dermatology|gynecology,true,N18
+H12,South Station Hospital,29.965505,30.998444,orthopedics|general_surgery|ophthalmology,true,N14
+H13,East Kidney Center,29.983381,31.037757,urology|internal_medicine,false,N11
+H14,Outskirts Rural Hospital,30.057851,31.093874,internal_medicine|general_surgery|dermatology,true,N25
