@@ -80,12 +80,15 @@ plt.title("Feature Importance")
 plt.xlabel("Importance")
 plt.show()
 
+
 import joblib
+from pathlib import Path
 
-joblib.dump(model, 'traffic_model.pkl')
+MODEL_PATH = Path("saved_model") / "traffic_model.pkl"
 
-print("Model Saved Successfully!")
+MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-from google.colab import files
+joblib.dump(model, MODEL_PATH)
 
-files.download('traffic_model.pkl')
+print("Model saved successfully!")
+print(f"Model location: {MODEL_PATH}")
