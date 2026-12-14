@@ -11,7 +11,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DATA_PATH = PROJECT_ROOT / "data" / "vitaway_travel__dataset.csv"
+DATA_PATH = PROJECT_ROOT / "data" / "vitaway_travel_time_dataset.csv"
 
 MODEL_PATH = (
     Path(__file__).parent
