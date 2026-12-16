@@ -1,53 +1,94 @@
-# VitaWay — Smart Healthcare Accessibility & Hospital Recommendation System
+# VitaWay 🏥
+### Smart Healthcare & Hospital Route Planner
 
-CS313 Artificial Intelligence project. VitaWay helps a patient find the most **suitable reachable**
-hospital, not just the nearest one:
+## 📌 Overview
+VitaWay is a smart healthcare project designed to help users find suitable hospitals and identify efficient routes to reach them.
 
-1. A ready-made LLM (Gemini) chats with the patient and **suggests** a medical specialty (the patient confirms or changes it).
-2. Hospitals are filtered by specialty and recorded availability (`data/hospitals.csv`).
-3. A Random Forest model predicts the travel time of every road edge for the chosen day and hour.
-4. Our own **A\*** (heapq + Haversine heuristic) finds the fastest route to each eligible hospital.
-5. The interface shows time, estimated transport cost, route and why each hospital qualified.
+The project combines Artificial Intelligence, Machine Learning, and search algorithms to support hospital discovery and travel-time estimation.
 
-> Version 1 uses fictional demo data. Travel times are ML estimates, availability is a stored record,
-> and VitaWay gives guidance only — not a medical diagnosis.
+## 🎯 Project Objectives
+- Help users find hospitals.
+- Represent roads and connections using a road network.
+- Estimate travel time based on distance, departure time, day, and traffic level.
+- Use the A* search algorithm to find an efficient route based on predicted travel time.
 
-## Run
+## ⚙️ Technologies Used
+- Python – Main programming language.
+- Machine Learning – Travel time prediction using Random Forest Regression.
+- Scikit-learn – Model training and evaluation.
+- Pandas & NumPy – Data preparation and processing.
+- A* Search Algorithm – Route search.
+- Git & GitHub – Version control and collaboration.
 
-```bash
+## 🧠 Machine Learning Component
+VitaWay uses a Random Forest Regressor to predict the travel time of individual road segments.
+
+### Input Features
+- Distance (km)
+- Departure hour
+- Day of week
+- Weekend indicator
+- Traffic level
+
+### Model Output
+Predicted travel time in minutes.
+
+### Model Evaluation
+The model was trained using 1,000 synthetic dataset records with an 80/20 train-test split.
+
+| Metric | Result |
+|---|---:|
+| R² Score | 0.9873 |
+| MAE | 1.63 minutes |
+| RMSE | 2.63 minutes |
+| Test Records | 200 |
+
+### Model Files
+- train_model.py – Trains and evaluates the model.
+- predict_cost.py – Loads the trained model and provides travel-time predictions.
+- traffic_model.pkl – Saved trained model.
+
+## 🔍 Route Search
+The predicted travel time of each road segment is used as its edge weight.
+
+The A* algorithm uses these weights to search for an efficient route.
+
+## 📁 Project Structure
+VitaWay/
+│
+├── chatbot/
+├── hospital/
+├── road_network/
+├── search/
+├── machine_learning/
+│   ├── train_model.py
+│   ├── predict_cost.py
+│   └── saved_model/
+│       └── traffic_model.pkl
+│
+├── data/
+├── interface/
+├── tests/
+├── main.py
+├── evaluation.py
+├── requirements.txt
+└── README.md
+## 🚀 Installation
+
+1. Clone the repository:
+
+git clone https://github.com/HasnaaTaher/VitaWay.git
+2. Navigate to the project directory:
+
+cd VitaWay
+3. Install the required dependencies:
+
 pip install -r requirements.txt
-cp .env.example .env          # then put your GEMINI_API_KEY inside (optional)
-streamlit run app.py
-```
+## 👥 Team Project
+VitaWay is developed as part of the CS313 Artificial Intelligence course project.
 
-Without an API key the app still works: it falls back to manual specialty selection.
+Course: Artificial Intelligence  
+Project: VitaWay – Smart Healthcare & Hospital Route Planner
 
-## Project structure
-
-| Folder / file | Purpose |
-|---|---|
-| `app.py` | Streamlit entry point |
-| `interface/` | Streamlit pages (`overview`, `find_hospital`, `insights`), `components`, `styles`, navigation in `gui.py` |
-| `integration/` | Glue code: `pipeline.py` (filter → ML → A* → routes), `analysis.py` (A* vs Dijkstra), `chat_service.py` |
-| `chatbot/` | LLM chatbot, emergency detection, prompt |
-| `hospital/` | Hospital CSV loading, validation, filtering |
-| `road_network/` | Manual road graph loading and validation |
-| `search/` | A\* and the geographic heuristic |
-| `machine_learning/` | Edge travel-time model (training, prediction, integration) |
-| `data/` | `hospitals.csv`, `roads.json`, ML dataset |
-| `tests/` | Unit and integration tests (`python -m pytest tests`) |
-| `main.py` | Original command-line version of the chatbot |
-
-## Shared interface (integration contract)
-
-`integration.pipeline.run_pipeline(specialty, start_node, departure)` → dictionary with
-`status`, `results` (ranked reachable hospitals with `travel_time_min`, `transport_cost`, `distance_km`,
-`route_nodes`, `legs`, `expanded_nodes`, `search_time_ms`), `unreachable`, `excluded` and `nearest`.
-
-Units: distance in km, time in minutes, cost in EGP (estimate). Specialties use snake_case ids
-(`internal_medicine`); the interface formats them for display.
-
-## Demo scenarios
-
-The *Quick demo scenarios* box on the **Find a Hospital** page runs: a normal case, a harder case
-(single hospital, rush hour), hospital filtering (all providers unavailable) and an unreachable hospital.
+## 📌 Notes
+The travel-time prediction model was trained on a synthetic dataset for educational and project demonstration purposes. Its evaluation metrics do not represent verified real-world traffic accuracy.
